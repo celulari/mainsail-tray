@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajustes - Mainsail Tray</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', Roboto, Cantarell, 'DejaVu Sans', sans-serif;
+            color: #e0e0e0;
+            padding: 20px;
+            padding-bottom: 64px;
+            -webkit-app-region: drag;
+        }
+
+        /* Theme backgrounds */
+        body.theme-dark,
+        body.theme-system {
+            background: linear-gradient(135deg, #1c1c1f 0%, #26262b 100%);
+        }
+
+        body.theme-medium {
+            background: linear-gradient(135deg, #2d3748 0%, #3d4f5f 100%);
+        }
+
+        body.theme-light {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            color: #1e293b;
+        }
+
+        h1 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.theme-light h1 {
+            color: #1e293b;
+        }
+
+        .title-logo {
+            width: 22px;
+            height: 22px;
+        }
+
+        body:not(.theme-light) .title-logo {
+            filter: drop-shadow(0 0 1px #fff);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .settings-group {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 16px;
+            -webkit-app-region: no-drag;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .settings-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        body.theme-light .settings-group {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .settings-group h2 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #e3353c;
+            margin-bottom: 12px;
+        }
+
+        body.theme-light .settings-group h2 {
+            color: #c62828;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        body.theme-light .setting-row {
+            border-bottom-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .setting-row:first-of-type {
+            padding-top: 0;
+        }
+
+        .setting-row.column {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .setting-label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .setting-label span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        body.theme-light .setting-label span {
+            color: #1e293b;
+        }
+
+        .setting-label small {
+            font-size: 11px;
+            color: #888;
+        }
+
+        body.theme-light .setting-label small {
+            color: #475569;
+        }
+
+        /* Toggle Switch */
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #3a3a4a;
+            border-radius: 24px;
+            transition: 0.2s;
+        }
+
+        .toggle-slider::before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .toggle input:checked+.toggle-slider {
+            background-color: #e3353c;
+        }
+
+        .toggle input:checked+.toggle-slider::before {
+            transform: translateX(20px);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 12px;
+            margin-bottom: 32px;
+            -webkit-app-region: no-drag;
+            position: relative;
+            z-index: 1001;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+
+        button.primary {
+            background: #e3353c;
+            color: #fff;
+        }
+
+        button.primary:hover {
+            background: #f05a60;
+        }
+
+        button.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+
+        button.secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        body.theme-light button.secondary {
+            background: rgba(0, 0, 0, 0.08);
+            color: #1e293b;
+        }
+
+        body.theme-light button.secondary:hover {
+            background: rgba(0, 0, 0, 0.12);
+        }
+
+        button.small {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: rgba(18, 18, 22, 0.98);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            -webkit-app-region: no-drag;
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+        }
+
+        body.theme-light .footer {
+            background: rgba(255, 255, 255, 0.98);
+            border-top-color: rgba(0, 0, 0, 0.08);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        body.theme-medium .footer {
+            background: rgba(30, 41, 59, 0.98);
+        }
+
+        .version {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .credits {
+            font-size: 11px;
+            color: #888;
+        }
+
+        .credits a {
+            color: #e3353c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .credits a:hover {
+            text-decoration: underline;
+        }
+
+        body.theme-light .credits {
+            color: #64748b;
+        }
+
+        body.theme-light .credits a {
+            color: #c62828;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #e0e0e0;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #e3353c;
+        }
+
+        .text-input::placeholder {
+            color: #666;
+        }
+
+        body.theme-light .text-input {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: rgba(0, 0, 0, 0.15);
+            color: #1e293b;
+        }
+
+        body.theme-light .text-input:focus {
+            border-color: #c62828;
+        }
+
+        body.theme-light .text-input::placeholder {
+            color: #64748b;
+        }
+
+        select {
+            padding: 7px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #e0e0e0;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            min-width: 0;
+        }
+
+        body.theme-light select {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: rgba(0, 0, 0, 0.15);
+            color: #1e293b;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #e3353c;
+        }
+
+        select option {
+            background: #1c1c1f;
+            color: #e0e0e0;
+        }
+
+        body.theme-light select option {
+            background: #ffffff;
+            color: #1e293b;
+        }
+
+        .inline {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .status {
+            font-size: 11px;
+            margin-top: 6px;
+            min-height: 14px;
+            color: #888;
+        }
+
+        .status.ok { color: #66bb6a; }
+        .status.bad { color: #ff8a80; }
+        body.theme-light .status.ok { color: #2e7d32; }
+        body.theme-light .status.bad { color: #c62828; }
+
+        .size-inputs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .size-inputs .text-input {
+            width: 76px;
+            padding: 7px 8px;
+            text-align: center;
+        }
+
+        .size-inputs .x {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .row-buttons {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .hint {
+            font-size: 10.5px;
+            color: #888;
+            margin-top: 6px;
+            line-height: 1.35;
+        }
+
+        body.theme-light .hint {
+            color: #475569;
+        }
+
+        .hotkey-input-wrapper {
+            display: flex;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 4px;
+            -webkit-app-region: no-drag;
+            transition: border-color 0.2s;
+        }
+
+        .hotkey-input-wrapper:focus-within {
+            border-color: #e3353c;
+        }
+
+        body.theme-light .hotkey-input-wrapper {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body.theme-light .hotkey-input-wrapper:focus-within {
+            border-color: #c62828;
+        }
+
+        .hotkey-input {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 10px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            text-align: center;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .hotkey-input.recording {
+            color: #e3353c;
+        }
+
+        .hotkey-input::placeholder {
+            color: #666;
+        }
+
+        body.theme-light .hotkey-input {
+            color: #1e293b;
+        }
+
+        body.theme-light .hotkey-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .clear-btn {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 4px;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .clear-btn:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        body.theme-light .clear-btn {
+            background: rgba(0, 0, 0, 0.08);
+            color: #64748b;
+        }
+
+        body.theme-light .clear-btn:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #dc2626;
+        }
+    </style>
+</head>
+
+<body class="theme-dark">
+    <h1><img class="title-logo" src="voron logo.png" alt="">Ajustes</h1>
+
+    <div class="settings-group full-width" style="margin-bottom: 16px;">
+        <h2>Servidor</h2>
+        <div class="setting-row column">
+            <div class="setting-label">
+                <span>Dirección de Mainsail</span>
+                <small>La que abres en el navegador (p. ej. http://voron.local o http://192.168.1.50)</small>
+            </div>
+            <div class="inline">
+                <input type="text" class="text-input" id="dashboardUrl" placeholder="http://voron.local">
+                <button class="secondary small" id="testBtn">Probar</button>
+                <button class="primary small" id="saveUrlBtn">Guardar</button>
+            </div>
+            <div class="status" id="serverStatus"></div>
+        </div>
+    </div>
+
+    <div class="settings-grid">
+        <!-- Left column: window -->
+        <div class="settings-group">
+            <h2>Ventana</h2>
+            <div class="setting-row column">
+                <div class="setting-label">
+                    <span>Tamaño (ancho × alto)</span>
+                </div>
+                <div class="size-inputs">
+                    <input type="number" class="text-input" id="winWidth" min="280" max="3840" step="10">
+                    <span class="x">×</span>
+                    <input type="number" class="text-input" id="winHeight" min="400" max="2160" step="10">
+                </div>
+                <div class="row-buttons">
+                    <button class="primary small" id="applySizeBtn">Aplicar</button>
+                    <button class="secondary small" id="restoreDefaultsBtn">Restablecer</button>
+                    <button class="secondary small" id="previewBtn">Ver</button>
+                </div>
+            </div>
+            <div class="setting-row">
+                <div class="setting-label">
+                    <span>Redimensionable</span>
+                    <small>Arrastrar bordes</small>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="allowResize">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="setting-row">
+                <div class="setting-label">
+                    <span>Auto-ocultar</span>
+                    <small>Al hacer clic fuera</small>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="autoHide">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="setting-row">
+                <div class="setting-label">
+                    <span>Posición</span>
+                </div>
+                <select id="position">
+                    <option value="auto">Junto a la bandeja</option>
+                    <option value="top-right">Arriba derecha</option>
+                    <option value="bottom-right">Abajo derecha</option>
+                    <option value="top-left">Arriba izquierda</option>
+                    <option value="bottom-left">Abajo izquierda</option>
+                    <option value="center">Centro</option>
+                    <option value="cursor">En el ratón</option>
+                </select>
+            </div>
+            <div class="setting-row">
+                <div class="setting-label">
+                    <span>Zoom</span>
+                </div>
+                <select id="zoom">
+                    <option value="0.6">60 %</option>
+                    <option value="0.7">70 %</option>
+                    <option value="0.8">80 %</option>
+                    <option value="0.9">90 %</option>
+                    <option value="1">100 %</option>
+                    <option value="1.1">110 %</option>
+                    <option value="1.25">125 %</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Right column: appearance, hotkey, startup -->
+        <div class="settings-group">
+            <h2>Apariencia</h2>
+            <div class="setting-row" style="border-bottom: none; padding-bottom: 12px;">
+                <select id="theme" style="flex: 1; max-width: 100%;">
+                    <option value="system">Sistema</option>
+                    <option value="light">Claro</option>
+                    <option value="medium">Medio</option>
+                    <option value="dark">Oscuro</option>
+                </select>
+            </div>
+
+            <h2 style="margin-top: 16px;">Atajo de teclado</h2>
+            <div class="hotkey-input-wrapper">
+                <input type="text" class="hotkey-input" id="hotkey" placeholder="Clic para asignar...">
+                <button class="clear-btn" id="clearHotkey" title="Quitar">✕</button>
+            </div>
+            <div class="hint" id="hotkeyHint">En Wayland puede no funcionar siempre. Alternativa: crea un atajo del
+                sistema que ejecute la app; al lanzarla otra vez muestra u oculta la ventana.</div>
+
+            <div class="setting-row" style="border-bottom: none; padding-bottom: 0; margin-top: 16px;">
+                <div class="setting-label">
+                    <span>Iniciar con el sistema</span>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="startAtLogin">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button class="primary" id="closeBtn">Cerrar</button>
+    </div>
+
+    <div class="footer">
+        <div class="version" id="version">Mainsail Tray</div>
+        <div class="credits">
+            basado en HASTy de <a href="https://github.com/TheAnomalous/HASTy">TheAnomalous</a>
+        </div>
+    </div>
+
+    <script>
+        const { ipcRenderer, shell } = require('electron');
+        const $ = (id) => document.getElementById(id);
+
+        let current = {};
+
+        function updateSizeDisplay(w, h) {
+            $('winWidth').value = w;
+            $('winHeight').value = h;
+        }
+
+        function formatHotkeyDisplay(accelerator) {
+            if (!accelerator) return '';
+            return accelerator
+                .replace(/CommandOrControl/g, 'Ctrl')
+                .replace(/Control/g, 'Ctrl')
+                .replace(/Command/g, 'Cmd')
+                .replace(/\+/g, ' + ');
+        }
+
+        function setStatus(text, kind) {
+            const el = $('serverStatus');
+            el.textContent = text || '';
+            el.className = 'status' + (kind ? ' ' + kind : '');
+        }
+
+        function selectClosest(select, value) {
+            let best = select.options[0], diff = Infinity;
+            for (const o of select.options) {
+                const d = Math.abs(Number(o.value) - value);
+                if (d < diff) { diff = d; best = o; }
+            }
+            select.value = best.value;
+        }
+
+        // Load current settings
+        ipcRenderer.invoke('get-settings').then(settings => {
+            current = settings;
+            $('dashboardUrl').value = settings.dashboardUrl || '';
+            $('theme').value = settings.theme || 'dark';
+            $('startAtLogin').checked = !!settings.startAtLogin;
+            $('allowResize').checked = !!settings.allowResize;
+            $('autoHide').checked = settings.autoHide !== undefined ? settings.autoHide : true;
+            $('position').value = settings.position || 'auto';
+            selectClosest($('zoom'), settings.zoom || 1);
+            $('hotkey').value = formatHotkeyDisplay(settings.hotkey || '');
+            $('hotkey').dataset.accelerator = settings.hotkey || '';
+            $('version').textContent = 'Mainsail Tray v' + settings.version;
+            $('winWidth').min = settings.minWidth;
+            $('winHeight').min = settings.minHeight;
+            updateSizeDisplay(settings.windowWidth, settings.windowHeight);
+            if (settings.platform !== 'linux') $('hotkeyHint').style.display = 'none';
+
+            if (!settings.dashboardUrl) {
+                setStatus('Escribe la dirección de tu impresora y pulsa Guardar.');
+            }
+
+            document.body.className = 'theme-' + (settings.effectiveTheme || 'dark');
+
+            requestAnimationFrame(() => {
+                ipcRenderer.invoke('resize-settings-window', true).then(() => {
+                    if (!settings.dashboardUrl) $('dashboardUrl').focus();
+                });
+            });
+        });
+
+        ipcRenderer.on('window-resized', (event, size) => updateSizeDisplay(size.width, size.height));
+        ipcRenderer.on('theme-updated', (event, theme) => { document.body.className = 'theme-' + theme; });
+
+        // ---- Server ----
+        function saveUrl() {
+            const url = $('dashboardUrl').value.trim();
+            if (!url) { setStatus('Escribe una dirección', 'bad'); return; }
+            if (url === current.dashboardUrl) return;
+            ipcRenderer.invoke('save-settings', { dashboardUrl: url }).then(r => {
+                current.dashboardUrl = r.dashboardUrl;
+                $('dashboardUrl').value = r.dashboardUrl;
+                setStatus('Guardado. Haz clic en el icono de la bandeja para abrir Mainsail.', 'ok');
+            });
+        }
+
+        $('dashboardUrl').addEventListener('focus', (e) => e.target.select());
+        $('dashboardUrl').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveUrl(); });
+        $('saveUrlBtn').addEventListener('click', saveUrl);
+
+        $('testBtn').addEventListener('click', () => {
+            setStatus('Probando…');
+            ipcRenderer.invoke('test-server', $('dashboardUrl').value).then(r => {
+                setStatus(r.message, r.ok ? 'ok' : 'bad');
+            });
+        });
+
+        // ---- Window size ----
+        function applySize() {
+            return ipcRenderer.invoke('set-window-size', $('winWidth').value, $('winHeight').value)
+                .then(r => updateSizeDisplay(r.width, r.height));
+        }
+        $('applySizeBtn').addEventListener('click', applySize);
+        ['winWidth', 'winHeight'].forEach(id => {
+            $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') applySize(); });
+        });
+
+        $('restoreDefaultsBtn').addEventListener('click', () => {
+            ipcRenderer.invoke('restore-window-defaults').then(r => updateSizeDisplay(r.width, r.height));
+        });
+
+        $('previewBtn').addEventListener('click', () => {
+            applySize().then(() => ipcRenderer.invoke('preview-window'));
+        });
+
+        $('allowResize').addEventListener('change', (e) => ipcRenderer.invoke('set-allow-resize', e.target.checked));
+        $('autoHide').addEventListener('change', (e) => ipcRenderer.invoke('save-settings', { autoHide: e.target.checked }));
+        $('position').addEventListener('change', (e) => ipcRenderer.invoke('save-settings', { position: e.target.value }));
+        $('zoom').addEventListener('change', (e) => ipcRenderer.invoke('save-settings', { zoom: Number(e.target.value) }));
+
+        // ---- Theme ----
+        $('theme').addEventListener('change', (e) => {
+            ipcRenderer.invoke('save-settings', { theme: e.target.value })
+                .then(() => ipcRenderer.invoke('get-settings'))
+                .then(s => { document.body.className = 'theme-' + s.effectiveTheme; });
+        });
+
+        // ---- Hotkey capture ----
+        const hotkeyInput = $('hotkey');
+
+        hotkeyInput.addEventListener('focus', () => {
+            hotkeyInput.value = 'Pulsa las teclas...';
+            hotkeyInput.classList.add('recording');
+        });
+
+        hotkeyInput.addEventListener('blur', () => {
+            hotkeyInput.value = formatHotkeyDisplay(hotkeyInput.dataset.accelerator || '');
+            hotkeyInput.classList.remove('recording');
+        });
+
+        hotkeyInput.addEventListener('input', (e) => {
+            e.target.value = formatHotkeyDisplay(e.target.dataset.accelerator || '');
+        });
+
+        hotkeyInput.addEventListener('keydown', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (e.key === 'Escape') { hotkeyInput.blur(); return; }
+
+            if (['Control', 'Shift', 'Alt', 'Meta', 'CapsLock', 'AltGraph'].includes(e.key)) {
+                const held = [];
+                if (e.ctrlKey) held.push('Ctrl');
+                if (e.metaKey) held.push('Super');
+                if (e.altKey) held.push('Alt');
+                if (e.shiftKey) held.push('Shift');
+                hotkeyInput.value = held.length > 0 ? held.join(' + ') + ' + ...' : 'Pulsa las teclas...';
+                return;
+            }
+
+            const parts = [];
+            if (e.ctrlKey) parts.push('CommandOrControl');
+            if (e.metaKey) parts.push('Super');
+            if (e.altKey) parts.push('Alt');
+            if (e.shiftKey) parts.push('Shift');
+
+            const keyMap = {
+                'ARROWUP': 'Up', 'ARROWDOWN': 'Down', 'ARROWLEFT': 'Left', 'ARROWRIGHT': 'Right',
+                ' ': 'Space', 'ENTER': 'Return', 'BACKSPACE': 'Backspace', 'DELETE': 'Delete',
+                'INSERT': 'Insert', 'HOME': 'Home', 'END': 'End', 'PAGEUP': 'PageUp',
+                'PAGEDOWN': 'PageDown', 'TAB': 'Tab'
+            };
+
+            // Use the physical key so the keyboard layout and Shift don't change the letter
+            let key = e.key.toUpperCase();
+            if (/^Key[A-Z]$/.test(e.code)) key = e.code.slice(3);
+            else if (/^Digit\d$/.test(e.code)) key = e.code.slice(5);
+            key = keyMap[key] || key;
+
+            parts.push(key);
+            const accelerator = parts.join('+');
+
+            ipcRenderer.invoke('set-hotkey', accelerator).then(success => {
+                if (success) {
+                    hotkeyInput.dataset.accelerator = accelerator;
+                    hotkeyInput.blur();
+                } else {
+                    hotkeyInput.value = 'Error: ' + formatHotkeyDisplay(accelerator);
+                    setTimeout(() => {
+                        hotkeyInput.value = formatHotkeyDisplay(hotkeyInput.dataset.accelerator);
+                    }, 2000);
+                }
+            });
+        });
+
+        $('clearHotkey').addEventListener('click', () => {
+            ipcRenderer.invoke('set-hotkey', '').then(() => {
+                hotkeyInput.value = '';
+                hotkeyInput.dataset.accelerator = '';
+            });
+        });
+
+        // ---- Startup ----
+        $('startAtLogin').addEventListener('change', (e) => {
+            ipcRenderer.invoke('save-settings', { startAtLogin: e.target.checked });
+        });
+
+        // ---- Close (saves a typed but unsaved address) ----
+        function closeSettings() {
+            const url = $('dashboardUrl').value.trim();
+            if (url && url !== current.dashboardUrl) {
+                ipcRenderer.invoke('save-settings', { dashboardUrl: url }).finally(() => window.close());
+            } else {
+                window.close();
+            }
+        }
+        $('closeBtn').addEventListener('click', closeSettings);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.activeElement !== hotkeyInput) closeSettings();
+        });
+
+        document.querySelectorAll('.credits a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                shell.openExternal(link.href);
+            });
+        });
+    </script>
+</body>
+
+</html>

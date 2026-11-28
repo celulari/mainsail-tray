@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido - Mainsail Tray</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            overflow: hidden;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', Roboto, Cantarell, 'DejaVu Sans', sans-serif;
+            color: #e0e0e0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 24px;
+            text-align: center;
+        }
+
+        /* Theme backgrounds */
+        body.theme-dark,
+        body.theme-system {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        body.theme-medium {
+            background: linear-gradient(135deg, #2d3748 0%, #3d4f5f 50%, #4a5568 100%);
+        }
+
+        body.theme-light {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 50%, #94a3b8 100%);
+            color: #1e293b;
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 14px;
+        }
+
+        body.theme-dark .logo,
+        body.theme-system .logo,
+        body.theme-medium .logo {
+            filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+        }
+
+        .error {
+            display: none;
+            font-size: 12px;
+            color: #ff8a80;
+            background: rgba(227, 53, 60, 0.12);
+            border: 1px solid rgba(227, 53, 60, 0.35);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            max-width: 260px;
+            word-break: break-word;
+        }
+
+        body.theme-light .error {
+            color: #b71c1c;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        button.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: inherit;
+            box-shadow: none;
+        }
+
+        body.theme-light button.secondary {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        body.theme-dark h1,
+        body.theme-system h1,
+        body.theme-medium h1 {
+            color: #ffffff;
+        }
+
+        body.theme-light h1 {
+            color: #1e293b;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 24px;
+        }
+
+        body.theme-light .subtitle {
+            color: #475569;
+        }
+
+        .steps {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: left;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        body.theme-light .steps {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .step {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            width: 20px;
+            height: 20px;
+            background: #e3353c;
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 12px;
+            line-height: 1.4;
+            padding-top: 1px;
+        }
+
+        body.theme-light .step-text {
+            color: #1e293b;
+        }
+
+        .step-text strong {
+            color: #e3353c;
+        }
+
+        body.theme-light .step-text strong {
+            color: #c62828;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-family: inherit;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: linear-gradient(135deg, #e3353c 0%, #b71c22 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(227, 53, 60, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(227, 53, 60, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="theme-dark">
+    <img class="logo" src="voron logo.png" alt="">
+    <h1 id="title">Bienvenido a Mainsail Tray</h1>
+    <p class="subtitle" id="subtitle">Acceso rápido a tu impresora 3D con Klipper</p>
+
+    <div class="error" id="error"></div>
+
+    <div class="steps" id="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-text">Abre <strong>Mainsail</strong> en el navegador</div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-text">Copia la <strong>dirección</strong> de la barra (p. ej. http://voron.local)</div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-text">Pulsa <strong>Configurar</strong> y pégala en <strong>Servidor</strong></div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button id="retryBtn" style="display:none">Reintentar</button>
+        <button id="configureBtn">Configurar servidor</button>
+    </div>
+
+    <script>
+        const api = window.trayApp;
+        const params = new URLSearchParams(location.search);
+        const error = params.get('error');
+
+        if (error) {
+            document.getElementById('title').textContent = 'No se pudo conectar';
+            document.getElementById('subtitle').textContent = 'La impresora no responde';
+            const box = document.getElementById('error');
+            box.style.display = 'block';
+            box.textContent = (params.get('url') || '') + ' — ' + error;
+            document.getElementById('steps').style.display = 'none';
+            const retry = document.getElementById('retryBtn');
+            retry.style.display = '';
+            retry.addEventListener('click', () => api.retry());
+            const conf = document.getElementById('configureBtn');
+            conf.className = 'secondary';
+            conf.textContent = 'Ajustes';
+        }
+
+        function setTheme(theme) {
+            document.body.className = 'theme-' + (theme || 'dark');
+        }
+
+        api.getSettings().then(s => setTheme(s.effectiveTheme));
+        api.onTheme(setTheme);
+
+        document.getElementById('configureBtn').addEventListener('click', () => api.openSettings());
+    </script>
+</body>
+
+</html>

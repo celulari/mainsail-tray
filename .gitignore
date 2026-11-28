@@ -1,0 +1,29 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Logs and OS files
+*.log
+logs.txt
+.DS_Store
+
+# Old Home Assistant icon (no longer used)
+128 House.ico
+
+# Craft Anything workspace records (not part of the app)
+craft.json
+feed.json
+questions.json
+usage.json
+assets.json
+transcript.json
+extract-transcript.json
+agent-session.jsonl
+build-activity*.log
+inbox/
+checks/
+capture/
+reference/
+attachments/
+pinned/
+investigation.cany/

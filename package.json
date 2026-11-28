@@ -1,0 +1,65 @@
+{
+  "name": "mainsail-tray",
+  "version": "1.0.2",
+  "description": "Mainsail (Klipper 3D printer) dashboard in the system tray",
+  "homepage": "https://github.com/TheAnomalous/HASTy",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "check": "node --check main.js && node --check preload.js",
+    "build": "electron-builder --linux",
+    "build:win": "electron-builder --win"
+  },
+  "keywords": [
+    "mainsail",
+    "klipper",
+    "3d-printer",
+    "systray",
+    "dashboard"
+  ],
+  "author": {
+    "name": "Mainsail Tray (based on HASTy by TheAnomalous)",
+    "email": "mainsail-tray@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mainsailtray.app",
+    "productName": "Mainsail Tray",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "settings.html",
+      "setup.html",
+      "voron logo.png"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "pacman"
+      ],
+      "icon": "build/icons",
+      "category": "Utility",
+      "executableName": "mainsail-tray",
+      "maintainer": "Mainsail Tray"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "voron logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mainsail Tray"
+    }
+  }
+}
