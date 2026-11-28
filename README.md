@@ -29,9 +29,13 @@ CachyOS with KDE Plasma.
 
 ## Install
 
+Ready-made packages are attached to each release on the
+[Releases page](https://github.com/celulari/mainsail-tray/releases/latest).
+If there's no release yet, build the packages yourself (see [Build](#build)); they appear in `dist/`.
+
 ### Arch / CachyOS (package)
 
-Download `mainsail-tray-<version>.pacman` from Releases, or build it yourself (see below), then run:
+Download `mainsail-tray-<version>.pacman`, then run:
 
 ```bash
 sudo pacman -U mainsail-tray-1.0.2.pacman
@@ -42,14 +46,14 @@ sudo pacman -U mainsail-tray-1.0.2.pacman
 ### Any Linux (AppImage)
 
 ```bash
-chmod +x "Mainsail Tray-1.0.2.AppImage"
-./"Mainsail Tray-1.0.2.AppImage"
+chmod +x mainsail-tray-1.0.2.AppImage
+./mainsail-tray-1.0.2.AppImage
 ```
 
 ### From source
 
 ```bash
-git clone <this repository>
+git clone https://github.com/celulari/mainsail-tray.git
 cd mainsail-tray
 npm install
 npm start        # or ./run.sh
@@ -63,6 +67,15 @@ your browser (for example `http://voron.local` or `http://192.168.1.50`) and pre
 ```bash
 npm run build        # Linux: AppImage + .pacman in dist/
 npm run build:win    # Windows installer
+```
+
+### Publishing a release
+
+Pushing a version tag makes GitHub build the Linux packages and attach them to a new release:
+
+```bash
+git tag v1.0.2
+git push origin v1.0.2
 ```
 
 ## Notes for Wayland

@@ -48,7 +48,8 @@
       "icon": "build/icons",
       "category": "Utility",
       "executableName": "mainsail-tray",
-      "maintainer": "Mainsail Tray"
+      "maintainer": "Mainsail Tray",
+      "artifactName": "${name}-${version}.${ext}"
     },
     "win": {
       "target": "nsis",
@@ -61,5 +62,9 @@
       "createStartMenuShortcut": true,
       "shortcutName": "Mainsail Tray"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/celulari/mainsail-tray.git"
   }
 }
