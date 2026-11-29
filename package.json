@@ -2,7 +2,7 @@
   "name": "mainsail-tray",
   "version": "1.0.2",
   "description": "Mainsail (Klipper 3D printer) dashboard in the system tray",
-  "homepage": "https://github.com/TheAnomalous/HASTy",
+  "homepage": "https://github.com/celulari/mainsail-tray",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -19,8 +19,8 @@
     "dashboard"
   ],
   "author": {
-    "name": "Mainsail Tray (based on HASTy by TheAnomalous)",
-    "email": "mainsail-tray@users.noreply.github.com"
+    "name": "celulari",
+    "email": "celulari@users.noreply.github.com"
   },
   "license": "MIT",
   "devDependencies": {
