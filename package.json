@@ -38,7 +38,7 @@
       "preload.js",
       "settings.html",
       "setup.html",
-      "voron logo.png"
+      "vorondesign-dark.png"
     ],
     "linux": {
       "target": [
@@ -53,7 +53,7 @@
     },
     "win": {
       "target": "nsis",
-      "icon": "voron logo.png"
+      "icon": "vorondesign-dark.png"
     },
     "nsis": {
       "oneClick": false,

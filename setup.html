@@ -51,10 +51,9 @@
             margin-bottom: 14px;
         }
 
-        body.theme-dark .logo,
-        body.theme-system .logo,
-        body.theme-medium .logo {
-            filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+        /* The logo is white on transparent; show it dark on the light theme */
+        body.theme-light .logo {
+            filter: invert(1);
         }
 
         .error {
@@ -199,7 +198,7 @@
 </head>
 
 <body class="theme-dark">
-    <img class="logo" src="voron logo.png" alt="">
+    <img class="logo" src="vorondesign-dark.png" alt="">
     <h1 id="title">Bienvenido a Mainsail Tray</h1>
     <p class="subtitle" id="subtitle">Acceso rápido a tu impresora 3D con Klipper</p>
 

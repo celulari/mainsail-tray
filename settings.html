@@ -59,8 +59,9 @@
             height: 22px;
         }
 
-        body:not(.theme-light) .title-logo {
-            filter: drop-shadow(0 0 1px #fff);
+        /* The logo is white on transparent; show it dark on the light theme */
+        body.theme-light .title-logo {
+            filter: invert(1);
         }
 
         .settings-grid {
@@ -515,7 +516,7 @@
 </head>
 
 <body class="theme-dark">
-    <h1><img class="title-logo" src="voron logo.png" alt="">Ajustes</h1>
+    <h1><img class="title-logo" src="vorondesign-dark.png" alt="">Ajustes</h1>
 
     <div class="settings-group full-width" style="margin-bottom: 16px;">
         <h2>Servidor</h2>

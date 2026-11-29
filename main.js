@@ -15,7 +15,7 @@ if (process.platform === 'linux' && !process.env.MAINSAIL_TRAY_WAYLAND) {
 app.setName('mainsail-tray');
 
 const APP_TITLE = 'Mainsail Tray';
-const ICON_FILE = path.join(__dirname, 'voron logo.png');
+const ICON_FILE = path.join(__dirname, 'vorondesign-dark.png');
 
 // Default configuration (empty = not configured yet -> setup page)
 const DEFAULT_URL = '';
