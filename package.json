@@ -1,6 +1,6 @@
 {
   "name": "mainsail-tray",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Mainsail (Klipper 3D printer) dashboard in the system tray",
   "homepage": "https://github.com/celulari/mainsail-tray",
   "main": "main.js",

@@ -29,25 +29,28 @@ CachyOS with KDE Plasma.
 
 ## Install
 
-Ready-made packages are attached to each release on the
-[Releases page](https://github.com/celulari/mainsail-tray/releases/latest).
-If there's no release yet, build the packages yourself (see [Build](#build)); they appear in `dist/`.
+Each release on the [Releases page](https://github.com/celulari/mainsail-tray/releases/latest)
+has two ready-made files under **Assets**: a `.pacman` package and an `.AppImage`.
+Replace `<version>` below with the release's number (for example `1.0.3`).
 
 ### Arch / CachyOS (package)
 
 Download `mainsail-tray-<version>.pacman`, then run:
 
 ```bash
-sudo pacman -U mainsail-tray-1.0.2.pacman
+sudo pacman -U mainsail-tray-<version>.pacman
 ```
 
-*Mainsail Tray* then appears in your applications menu.
+*Mainsail Tray* then appears in your applications menu. To update, quit the app
+(tray icon → *Salir*) and install the newer package the same way; your settings are kept.
 
 ### Any Linux (AppImage)
 
+Download `mainsail-tray-<version>.AppImage`, then run:
+
 ```bash
-chmod +x mainsail-tray-1.0.2.AppImage
-./mainsail-tray-1.0.2.AppImage
+chmod +x mainsail-tray-<version>.AppImage
+./mainsail-tray-<version>.AppImage
 ```
 
 ### From source
@@ -71,12 +74,16 @@ npm run build:win    # Windows installer
 
 ### Publishing a release
 
-Pushing a version tag makes GitHub build the Linux packages and attach them to a new release:
+Raise `"version"` in `package.json` (for example with `npm version 1.0.4 --no-git-tag-version`),
+commit and push. Then push a tag with the same number, and GitHub builds the Linux packages and
+attaches them to a new release:
 
 ```bash
-git tag v1.0.2
-git push origin v1.0.2
+git tag v1.0.4
+git push origin v1.0.4
 ```
+
+Each version number can be released only once.
 
 ## Notes for Wayland
 
